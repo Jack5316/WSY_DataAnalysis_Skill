@@ -1,0 +1,21 @@
+[
+  {"id": "top_group", "table": "tables/rate_by_group.csv", "entity_col": "group", "entity": "<group label>",
+   "metric": "rate", "metric_label": "<what the metric is, e.g. 复购率>", "unit": "%", "digits": 1, "group_noun": "<e.g. 城市>",
+   "op": "max", "expect_rows": 6},
+  {"id": "below_avg", "table": "tables/rate_by_group.csv", "entity_col": "group", "entity": "<group label>",
+   "metric": "rate", "metric_label": "<metric>", "unit": "%", "op": "lt", "ref": "fact:rate_all",
+   "prefix": "<optional neutral lead-in, e.g. 从分组看，>"},
+  {"id": "a_vs_b", "table": "tables/rate_by_group.csv", "entity_col": "group", "entity": "<group A>",
+   "metric": "rate", "metric_label": "<metric>", "unit": "%", "op": "gt", "ref_entity": "<group B>"},
+  {"id": "second", "table": "tables/rate_by_group.csv", "entity_col": "group", "entity": "<group label>",
+   "metric": "rate", "metric_label": "<metric>", "unit": "%", "op": "rank", "k": 2, "order": "desc"},
+  {"id": "only_two", "table": "tables/scorecard.csv", "entity_col": "group", "entities": ["<group A>", "<group B>"],
+   "op": "only_entity_meeting", "group_noun": "<e.g. 专业>", "unit": "%",
+   "conditions": [{"metric": "m1", "metric_label": "<m1 name>", "op": ">", "ref": "fact:m1_all"},
+                  {"metric": "m3", "metric_label": "<m3 name>", "op": "<", "ref": "fact:m3_all"}]},
+  {"id": "all_positive", "table": "tables/gaps.csv", "entity_col": "group", "op": "all_rows_meet", "group_noun": "<e.g. 专业>",
+   "conditions": [{"metric": "gap", "metric_label": "<gap name>", "op": ">", "ref": 0}]},
+  {"id": "subset", "table": "tables/rate_by_group.csv", "entity_col": "group", "entity": "<group label>", "metric": "rate",
+   "metric_label": "<metric>", "op": "max", "rows": ["<g1>", "<g2>", "<g3>"], "scope": "<why only these groups>",
+   "labels": {"<table label>": "<name used in the sentence>"}}
+]
